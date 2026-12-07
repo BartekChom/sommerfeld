@@ -25,6 +25,23 @@ def orbital_s(n, nr):
    z = abs(t)*z0
    ax.plot(x, y, z, label=f'{n}s^{nr}')
 
+def orbital_nibyp():
+   theta = np.linspace(-np.pi, np.pi, pktow)
+   r = 1 + np.sin(theta)/2
+   x = r * np.sin(theta)
+   y = r * np.cos(theta)
+   z = theta*0
+   ax.plot(x, y, z, label='nibyorbita')
+
+def orbital_nibyp2():
+   theta = np.linspace(-np.pi, np.pi, pktow)
+   phi = np.pi/4
+   r = 1 + np.sin(theta)/2
+   x = r * np.sin(theta)*np.cos(phi)
+   y = r * np.cos(theta)
+   z = r * np.sin(theta)*np.sin(phi)
+   ax.plot(x, y, z, label='nibyorbita2')
+
 pktow = 1000 # stała globalna
 
 mpl.rcParams['legend.fontsize'] = 10
@@ -39,12 +56,15 @@ r = theta*0+1
 x = r * np.sin(theta)
 y = r * np.cos(theta)
 z = theta*0
-ax.plot(x, y, z, label='orbita')
+ax.plot(x, y, z, label='jeden')
 
 orbital_s(1, 1)
 orbital_s(1, 2)
 orbital_s(2, 1)
 orbital_s(2, 2)
+
+orbital_nibyp()
+orbital_nibyp2()
 
 ax.legend()
 
