@@ -72,6 +72,24 @@ def orbital(n, l, m, nr):
    Lx=Lxy*np.cos(phi)
    Ly=Lxy*np.sin(phi)
 
+   # r*v_p=L
+   # r*r*theta'=L
+   # theta'=L/r^2
+   # dtheta=L*dt/r^2
+   # dt=dtheta*r^2/L
+
+   # v^2/2-1/r=-1/n^2
+   # v_p^2/2+v_r^2/2-1/r=-1/n^2
+   # r'^2/2+r^2*theta'^2/2-1/r=-1/n^2
+   # r'^2/2+r^2*(L/r^2)^2/2-1/r=-1/n^2
+   # r'^2/2+L^2/(2*r^2)-1/r=-1/n^2
+   # (dr/dt)^2/2+L^2/(2*r^2)-1/r=-1/n^2
+   # (dr/(dtheta*r^2/L))^2/2+L^2/(2*r^2)-1/r=-1/n^2
+   # (dr/(dtheta*r^2/L))^2+L^2/r^2-2/r=-2/n^2
+   # (dr*L/(dtheta*r^2))^2=2/r-2/n^2-L^2/r^2
+   # (dr/dtheta)^2=2*r^3/L^2-2*r^4/(n^2*L^2)-r^2
+   # dr/dtheta=sqrt(2*r^3/L^2-2*r^4/(n^2*L^2)-r^2)
+
    # bzdury
    theta = np.linspace(-np.pi, np.pi, pktow)
    theta0 = random.uniform(-np.pi/2, np.pi/2)
