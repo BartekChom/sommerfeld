@@ -4,7 +4,23 @@ from mpl_toolkits.mplot3d import Axes3D
 import numpy as np
 import random
 
+def calkowita(n, blady, co):
+   blad=False
+   try:
+      n1=int(n)
+   except:
+      blad=True
+   if blad or not n==n1:
+      return 0, blady+f'{co}="{n}" nie całkowite\n'
+   return n1, blady
+
 def orbital_s(n, nr):
+   blady=''
+   n, blady = calkowita(n, blady, 'n')
+   if blady != '':
+      raise TypeError(blady)
+   if n<=0:
+      raise ValueError('n<=0')
    #E=-1/n^2
    #V=-1/r
    r = n**2
@@ -25,24 +41,49 @@ def orbital_s(n, nr):
    z = abs(t)*z0
    ax.plot(x, y, z, label=f'{n}s^{nr}')
 
-def orbital_nibyp():
-   theta = np.linspace(-np.pi, np.pi, pktow)
-   r = 1 + np.sin(theta)/2
-   x = r * np.sin(theta)
-   y = r * np.cos(theta)
-   z = theta*0
-   ax.plot(x, y, z, label='nibyorbita')
+def orbital(n, l, m, nr):
+   blady=''
+   n, blady = calkowita(n, blady, 'n')
+   l, blady = calkowita(l, blady, 'l')
+   m, blady = calkowita(m, blady, 'm')
+   if blady != '':
+      raise TypeError(blady)
 
-def orbital_nibyp2():
+   if n<=0:
+      raise ValueError('n<=0')
+   if l<0:
+      raise ValueError('l<0')
+   if l>=n:
+      raise ValueError('l>=n')
+   if m<-l:
+      raise ValueError('m<-l')
+   if m>l:
+      raise ValueError('m>l')
+
+   if l==0:
+      return orbital_s(n, nr)
+
+   L2=l*(l+1)
+   L=np.sqrt(L2)
+   #Lz=m
+   Lxy2=L2-m**2
+   Lxy=np.sqrt(Lxy2)
+   phi = random.uniform(-np.pi/2, np.pi/2)
+   Lx=Lxy*np.cos(phi)
+   Ly=Lxy*np.sin(phi)
+
+   # bzdury
    theta = np.linspace(-np.pi, np.pi, pktow)
-   phi = np.pi/4
-   r = 1 + np.sin(theta)/2
+   theta0 = random.uniform(-np.pi/2, np.pi/2)
+   r = n + np.sin(theta+theta0)*l
    x = r * np.sin(theta)*np.cos(phi)
    y = r * np.cos(theta)
    z = r * np.sin(theta)*np.sin(phi)
-   ax.plot(x, y, z, label='nibyorbita2')
+
+   ax.plot(x, y, z, label=f'{n}{litery[l]} (m={m})^{nr}')
 
 pktow = 1000 # stała globalna
+litery = ['s', 'p', 'd', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o']
 
 mpl.rcParams['legend.fontsize'] = 10
 
@@ -60,11 +101,16 @@ ax.plot(x, y, z, label='jeden')
 
 orbital_s(1, 1)
 orbital_s(1, 2)
+
 orbital_s(2, 1)
 orbital_s(2, 2)
 
-orbital_nibyp()
-orbital_nibyp2()
+orbital(2, 1, -1, 1)
+orbital(2, 1, -1, 2)
+orbital(2, 1, 0, 1)
+orbital(2, 1, 0, 2)
+orbital(2, 1, 1, 1)
+orbital(2, 1, 1, 2)
 
 ax.legend()
 
