@@ -72,6 +72,9 @@ def orbital(n, l, m, nr):
    Lx=Lxy*np.cos(phi)
    Ly=Lxy*np.sin(phi)
 
+   # v_p=r*theta'
+   # v_r=r'
+
    # r*v_p=L
    # r*r*theta'=L
    # theta'=L/r^2
