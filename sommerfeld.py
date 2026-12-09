@@ -93,6 +93,12 @@ def orbital(n, l, m, nr):
    # (dr/dtheta)^2=2*r^3/L^2-2*r^4/(n^2*L^2)-r^2
    # dr/dtheta=sqrt(2*r^3/L^2-2*r^4/(n^2*L^2)-r^2)
 
+   # perycentrum i apocentrum
+   # 2*r^3/L^2-2*r^4/(n^2*L^2)-r^2=0
+   # -2*r^2/n^2+2*r-L^2=0
+   # Delta=2^2-4*(-2/n^2)*(-L^2)=4-8*L^2/n^2
+   # r=(-2±sqrt(4-8*L^2/n^2))/(2*-2/n^2)=[±↔∓]=(1±sqrt(1-2*L^2/n^2))*n^2/2=(n^2±n*sqrt(n^2-2*L^2))/2
+
    # bzdury
    theta = np.linspace(-np.pi, np.pi, pktow)
    theta0 = random.uniform(-np.pi/2, np.pi/2)
@@ -100,7 +106,7 @@ def orbital(n, l, m, nr):
    x = r * np.sin(theta)*np.cos(phi)
    y = r * np.cos(theta)
    z = r * np.sin(theta)*np.sin(phi)
-   
+
    if l<len(litery):
       litera=litery[l]
    else:
