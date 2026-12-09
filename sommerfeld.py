@@ -100,8 +100,13 @@ def orbital(n, l, m, nr):
    x = r * np.sin(theta)*np.cos(phi)
    y = r * np.cos(theta)
    z = r * np.sin(theta)*np.sin(phi)
+   
+   if l<len(litery):
+      litera=litery[l]
+   else:
+      litera=f'({l})' # zamiast litery np. ""
 
-   ax.plot(x, y, z, label=f'{n}{litery[l]} (m={m})^{nr}')
+   ax.plot(x, y, z, label=f'{n}{litera} (m={m})^{nr}')
 
 pktow = 1000 # stała globalna
 litery = ['s', 'p', 'd', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o']
@@ -132,6 +137,10 @@ orbital(2, 1, 0, 1)
 orbital(2, 1, 0, 2)
 orbital(2, 1, 1, 1)
 orbital(2, 1, 1, 2)
+
+orbital(100, 12, 1, '......')
+orbital(100, 13, 1, '......')
+orbital(100, 99, 1, '......')
 
 ax.legend()
 
