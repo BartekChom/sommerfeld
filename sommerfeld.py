@@ -99,10 +99,13 @@ def orbital(n, l, m, nr):
    # Delta=2^2-4*(-2/n^2)*(-L^2)=4-8*L^2/n^2
    # r=(-2±sqrt(4-8*L^2/n^2))/(2*-2/n^2)=[±↔∓]=(1±sqrt(1-2*L^2/n^2))*n^2/2=(n^2±n*sqrt(n^2-2*L^2))/2
 
+   zmiana = n*np.sqrt(n**2-2*L2)/2
+   r_sr = n**2/2
+
    # bzdury
    theta = np.linspace(-np.pi, np.pi, pktow)
    theta0 = random.uniform(-np.pi/2, np.pi/2)
-   r = n + np.sin(theta+theta0)*l
+   r = r_sr + np.sin(theta+theta0)*zmiana
    x = r * np.sin(theta)*np.cos(phi)
    y = r * np.cos(theta)
    z = r * np.sin(theta)*np.sin(phi)
