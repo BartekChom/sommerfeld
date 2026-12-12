@@ -99,6 +99,7 @@ def orbital(n, l, m, nr):
    # Delta=2^2-4*(-2/n^2)*(-L^2)=4-8*L^2/n^2
    # r=(-2±sqrt(4-8*L^2/n^2))/(2*-2/n^2)=[±↔∓]=(1±sqrt(1-2*L^2/n^2))*n^2/2=(n^2±n*sqrt(n^2-2*L^2))/2
 
+   print(n**2-2*L2) # ......
    zmiana = n*np.sqrt(n**2-2*L2)/2
    r_sr = n**2/2
 
@@ -113,17 +114,22 @@ def orbital(n, l, m, nr):
    if l<len(litery):
       litera=litery[l]
    else:
-      litera=f'({l})' # zamiast litery np. ""
+      litera=f'({l})' # zamiast litery np. "(13)"
 
    ax.plot(x, y, z, label=f'{n}{litera} (m={m})^{nr}')
 
-pktow = 1000 # stała globalna
+# stałe globalne
+pktow = 1000
 litery = ['s', 'p', 'd', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o']
+
+# przygotowania
 
 mpl.rcParams['legend.fontsize'] = 10
 
 fig = plt.figure()
 ax = fig.add_subplot(projection='3d')
+
+# rysowanie
 
 ax.scatter(0, 0, 0, label='jądro')#, c='red', marker='*', s=1000)
 
@@ -150,6 +156,8 @@ orbital(2, 1, 1, 2)
 orbital(100, 12, 1, '......')
 orbital(100, 13, 1, '......')
 orbital(100, 99, 1, '......')
+
+# końcówka
 
 ax.legend()
 
