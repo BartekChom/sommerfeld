@@ -21,9 +21,9 @@ def orbital_s(n, nr):
       raise TypeError(blady)
    if n<=0:
       raise ValueError('n<=0')
-   #E=-1/n^2
+   #E=-1/(2*n^2)
    #V=-1/r
-   r = n**2
+   r = 2*n**2
    t = np.linspace(-1, 1, pktow)
    while True:
       x0 = random.uniform(-1, 1)
@@ -81,27 +81,26 @@ def orbital(n, l, m, nr):
    # dtheta=L*dt/r^2
    # dt=dtheta*r^2/L
 
-   # v^2/2-1/r=-1/n^2
-   # v_p^2/2+v_r^2/2-1/r=-1/n^2
-   # r'^2/2+r^2*theta'^2/2-1/r=-1/n^2
-   # r'^2/2+r^2*(L/r^2)^2/2-1/r=-1/n^2
-   # r'^2/2+L^2/(2*r^2)-1/r=-1/n^2
-   # (dr/dt)^2/2+L^2/(2*r^2)-1/r=-1/n^2
-   # (dr/(dtheta*r^2/L))^2/2+L^2/(2*r^2)-1/r=-1/n^2
-   # (dr/(dtheta*r^2/L))^2+L^2/r^2-2/r=-2/n^2
-   # (dr*L/(dtheta*r^2))^2=2/r-2/n^2-L^2/r^2
-   # (dr/dtheta)^2=2*r^3/L^2-2*r^4/(n^2*L^2)-r^2
-   # dr/dtheta=sqrt(2*r^3/L^2-2*r^4/(n^2*L^2)-r^2)
+   # v^2/2-1/r=-1/(2*n^2)
+   # v_p^2/2+v_r^2/2-1/r=-1/(2*n^2)
+   # r'^2/2+r^2*theta'^2/2-1/r=-1/(2*n^2)
+   # r'^2/2+r^2*(L/r^2)^2/2-1/r=-1/(2*n^2)
+   # r'^2/2+L^2/(2*r^2)-1/r=-1/(2*n^2)
+   # (dr/dt)^2/2+L^2/(2*r^2)-1/r=-1/(2*n^2)
+   # (dr/(dtheta*r^2/L))^2/2+L^2/(2*r^2)-1/r=-1/(2*n^2)
+   # (dr/(dtheta*r^2/L))^2+L^2/r^2-2/r=-1/n^2
+   # (dr*L/(dtheta*r^2))^2=2/r-1/n^2-L^2/r^2
+   # (dr/dtheta)^2=2*r^3/L^2-r^4/(n^2*L^2)-r^2
+   # dr/dtheta=sqrt(2*r^3/L^2-r^4/(n^2*L^2)-r^2)
 
    # perycentrum i apocentrum
-   # 2*r^3/L^2-2*r^4/(n^2*L^2)-r^2=0
-   # -2*r^2/n^2+2*r-L^2=0
-   # Delta=2^2-4*(-2/n^2)*(-L^2)=4-8*L^2/n^2
-   # r=(-2±sqrt(4-8*L^2/n^2))/(2*-2/n^2)=[±↔∓]=(1±sqrt(1-2*L^2/n^2))*n^2/2=(n^2±n*sqrt(n^2-2*L^2))/2
+   # 2*r^3/L^2-r^4/(n^2*L^2)-r^2=0
+   # -r^2/n^2+2*r-L^2=0
+   # Delta=2^2-4*(-1/n^2)*(-L^2)=4-4*L^2/n^2
+   # r=(-2±sqrt(4-4*L^2/n^2))/(2*-1/n^2)=[±↔∓]=(1±sqrt(1-L^2/n^2))*n^2=(n^2±n*sqrt(n^2-L^2))
 
-   print(n**2-2*L2) # ......
-   zmiana = n*np.sqrt(n**2-2*L2)/2
-   r_sr = n**2/2
+   zmiana = n*np.sqrt(n**2-L2)
+   r_sr = n**2
 
    # bzdury
    theta = np.linspace(-np.pi, np.pi, pktow)
