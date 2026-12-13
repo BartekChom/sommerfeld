@@ -106,11 +106,10 @@ def orbital(n, l, m, nr):
    # e = (r_max-r_min)/(r_max+r_min) = 2*zmiana/(2*r_sr) = zmiana/r_st = n*sqrt(n^2-L^2)/n^2 = sqrt(n^2-L^2)/n
    # półoś wielka
    # a = r_sr = n^2
-   # latus rectum
+   # semilatus rectum
    # p = a * (1 - e^2) = n^2*(1-(sqrt(n^2-L^2)/n)^2) = n^2*(1-(n^2-L^2)/n^2) = n^2-(n^2-L^2) = L^2
    e = np.sqrt(n**2-L2)/n
    #a = n**2
-   
 
    # promień
    theta = np.linspace(-np.pi, np.pi, pktow)
