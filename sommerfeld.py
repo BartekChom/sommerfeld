@@ -124,9 +124,9 @@ def orbital(n, l, m, nr):
    L_unit /= np.linalg.norm(L_unit)
 
    # wektor pomocniczy wzdłóż kierunku z najniższą współrzędną
-   if L_unit[0] <= L_unit[1] and L_unit[0] <= L_unit[2]:
+   if np.abs(L_unit[0]) <= np.abs(L_unit[1]) and np.abs(L_unit[0]) <= np.abs(L_unit[2]):
        helper = np.array([1.0, 0.0, 0.0])
-   elif L_unit[1] <= L_unit[0] and L_unit[1] <= L_unit[2]:
+   elif np.abs(L_unit[1]) <= np.abs(L_unit[0]) and np.abs(L_unit[1]) <= np.abs(L_unit[2]):
        helper = np.array([0.0, 1.0, 0.0])
    else:
        helper = np.array([0.0, 0.0, 1.0])
