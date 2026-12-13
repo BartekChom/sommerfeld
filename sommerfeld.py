@@ -128,7 +128,7 @@ def orbital(n, l, m, nr):
    vy = 1
    vz = 0
 
-   # ostateczne wysyłanie
+   # ostateczne współrzędne
    x = ux*prax+vx*pray
    y = uy*prax+vy*pray
    z = uz*prax+vz*pray
