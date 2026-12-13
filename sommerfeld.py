@@ -64,7 +64,7 @@ def orbital(n, l, m, nr):
       return orbital_s(n, nr)
 
    L2=l*(l+1)
-   L=np.sqrt(L2)
+   #L=np.sqrt(L2)
    #Lz=m
    Lxy2=L2-m**2
    Lxy=np.sqrt(Lxy2)
@@ -120,13 +120,29 @@ def orbital(n, l, m, nr):
    prax = r * np.sin(theta)
    pray = r * np.cos(theta)
 
-   # bzdura
-   ux = np.cos(phi)
-   uy = 0
-   uz = np.sin(phi)
-   vx = 0
-   vy = 1
-   vz = 0
+   # normalizacja momentu pędu
+   L_unit = np.array([Lx, Ly, m])
+   L_unit /= np.linalg.norm(L_unit)
+
+   # wektor pomocniczy wzdłóż kierunku z najniższą współrzędną
+   if L_unit[0] <= L_unit[1] and L_unit[0] <= L_unit[2]:
+       helper = np.array([1.0, 0.0, 0.0])
+   elif L_unit[1] <= L_unit[0] and L_unit[1] <= L_unit[2]:
+       helper = np.array([0.0, 1.0, 0.0])
+   else:
+       helper = np.array([0.0, 0.0, 1.0])
+
+   # pierwszy wersor prostopadły
+   u = np.cross(L_unit, helper)
+   u /= np.linalg.norm(u)
+
+   # drugi wersor prostopadły
+   v = np.cross(L_unit, u)
+   v /= np.linalg.norm(v)
+
+   # rozkładanie wersorów
+   ux, uy, uz = u
+   vx, vy, vz = v
 
    # ostateczne współrzędne
    x = ux*prax+vx*pray
@@ -177,9 +193,9 @@ orbital(2, 1, 0, 2)
 orbital(2, 1, 1, 1)
 orbital(2, 1, 1, 2)
 
-orbital(100, 12, 1, '......')
-orbital(100, 13, 1, '......')
-orbital(100, 99, 1, '......')
+#orbital(100, 12, 1, '......')
+#orbital(100, 13, 1, '......')
+#orbital(100, 99, 1, '......')
 
 # końcówka
 
