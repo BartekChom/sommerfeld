@@ -1,3 +1,4 @@
+# klasyczne orbity elektronu (jak w modelu Sommerfelda, ale z momentem pędu wg modelu Schroedingera), w aktualnej wersji dla atomu neonu (powiedzmy, że Z=10 jest zaabsorbowane w jednostki)
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
