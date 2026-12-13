@@ -1,6 +1,5 @@
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-#from mpl_toolkits.mplot3d import Axes3D
 import numpy as np
 import random
 
@@ -192,10 +191,6 @@ orbital(2, 1, 0, 1)
 orbital(2, 1, 0, 2)
 orbital(2, 1, 1, 1)
 orbital(2, 1, 1, 2)
-
-#orbital(100, 12, 1, '......')
-#orbital(100, 13, 1, '......')
-#orbital(100, 99, 1, '......')
 
 # końcówka
 
