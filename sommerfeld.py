@@ -99,13 +99,25 @@ def orbital(n, l, m, nr):
    # Delta=2^2-4*(-1/n^2)*(-L^2)=4-4*L^2/n^2
    # r=(-2±sqrt(4-4*L^2/n^2))/(2*-1/n^2)=[±↔∓]=(1±sqrt(1-L^2/n^2))*n^2=(n^2±n*sqrt(n^2-L^2))
 
-   zmiana = n*np.sqrt(n**2-L2)
-   r_sr = n**2
+   # zmiana = n*sqrt(n^2-L^2)
+   # r_sr = n^2
 
-   # bzdury
+   # mimośród
+   # e = (r_max-r_min)/(r_max+r_min) = 2*zmiana/(2*r_sr) = zmiana/r_st = n*sqrt(n^2-L^2)/n^2 = sqrt(n^2-L^2)/n
+   # półoś wielka
+   # a = r_sr = n^2
+   # latus rectum
+   # p = a * (1 - e^2) = n^2*(1-(sqrt(n^2-L^2)/n)^2) = n^2*(1-(n^2-L^2)/n^2) = n^2-(n^2-L^2) = L^2
+   e = np.sqrt(n**2-L2)/n
+   #a = n**2
+   
+
+   # promień
    theta = np.linspace(-np.pi, np.pi, pktow)
    theta0 = random.uniform(-np.pi/2, np.pi/2)
-   r = r_sr + np.sin(theta+theta0)*zmiana
+   r = L2 / (1 + e * np.cos(theta + theta0))
+
+   # bzdurowate
    x = r * np.sin(theta)*np.cos(phi)
    y = r * np.cos(theta)
    z = r * np.sin(theta)*np.sin(phi)
