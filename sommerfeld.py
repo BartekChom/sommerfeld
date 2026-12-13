@@ -110,22 +110,36 @@ def orbital(n, l, m, nr):
    # p = a * (1 - e^2) = n^2*(1-(sqrt(n^2-L^2)/n)^2) = n^2*(1-(n^2-L^2)/n^2) = n^2-(n^2-L^2) = L^2
    e = np.sqrt(n**2-L2)/n
    #a = n**2
+   #p = L2
 
    # promień
    theta = np.linspace(-np.pi, np.pi, pktow)
    theta0 = random.uniform(-np.pi/2, np.pi/2)
    r = L2 / (1 + e * np.cos(theta + theta0))
 
-   # bzdurowate
-   x = r * np.sin(theta)*np.cos(phi)
-   y = r * np.cos(theta)
-   z = r * np.sin(theta)*np.sin(phi)
+   prax = r * np.sin(theta)
+   pray = r * np.cos(theta)
 
+   # bzdura
+   ux = np.cos(phi)
+   uy = 0
+   uz = np.sin(phi)
+   vx = 0
+   vy = 1
+   vz = 0
+
+   # ostateczne wysyłanie
+   x = ux*prax+vx*pray
+   y = uy*prax+vy*pray
+   z = uz*prax+vz*pray
+
+   # etykieta
    if l<len(litery):
       litera=litery[l]
    else:
       litera=f'({l})' # zamiast litery np. "(13)"
 
+   # rysowanie
    ax.plot(x, y, z, label=f'{n}{litera} (m={m})^{nr}')
 
 # stałe globalne
