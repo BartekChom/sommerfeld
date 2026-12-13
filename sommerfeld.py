@@ -67,7 +67,7 @@ def orbital(n, l, m, nr):
    #Lz=m
    Lxy2=L2-m**2
    Lxy=np.sqrt(Lxy2)
-   phi = random.uniform(-np.pi/2, np.pi/2)
+   phi = random.uniform(-np.pi, np.pi)
    Lx=Lxy*np.cos(phi)
    Ly=Lxy*np.sin(phi)
 
@@ -113,11 +113,11 @@ def orbital(n, l, m, nr):
 
    # promień
    theta = np.linspace(-np.pi, np.pi, pktow)
-   theta0 = random.uniform(-np.pi/2, np.pi/2)
+   theta0 = random.uniform(-np.pi, np.pi)
    r = L2 / (1 + e * np.cos(theta + theta0))
 
-   prax = r * np.sin(theta)
-   pray = r * np.cos(theta)
+   prax = r * np.cos(theta)
+   pray = r * np.sin(theta)
 
    # normalizacja momentu pędu
    L_unit = np.array([Lx, Ly, m])
